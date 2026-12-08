@@ -235,6 +235,7 @@ fn threats_sarif_matches_canonical_golden() {
         risk_level: String::from("High"),
         mitigation: String::from("Harden prompts"),
         affected_assets: Vec::new(),
+        proof_status: None,
     };
 
     let source_threats_uri = "reports/golden/threats.md";

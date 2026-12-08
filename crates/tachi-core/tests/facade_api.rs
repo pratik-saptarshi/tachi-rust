@@ -69,6 +69,7 @@ fn facade_exports_stable_core_surface() {
         risk_level: String::new(),
         mitigation: String::new(),
         affected_assets: Vec::new(),
+        proof_status: None,
     };
     let _ = AttackChain::default();
     let _ = AttackChainFinding::default();
