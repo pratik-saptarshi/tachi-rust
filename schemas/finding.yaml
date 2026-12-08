@@ -10,7 +10,7 @@
 #
 # Version: 1.0
 
-schema_version: "1.9"
+schema_version: "1.10"
 
 finding:
   id:
@@ -301,6 +301,28 @@ finding:
     examples:
       - [{taxonomy: owasp, id: LLM10, relationship: primary}]
       - [{taxonomy: owasp, id: LLM10, relationship: primary}, {taxonomy: cwe, id: CWE-1426, relationship: primary}, {taxonomy: mitre-atlas, id: AML.T0051, relationship: related}]
+
+  # Proof Status (v1.10)
+
+  proof_status:
+    type: string
+    enum:
+      - proven
+      - lead
+      - not_applicable
+    default: lead
+    description: >
+      Evidence status of the finding, per docs/standards/PROOF_OR_LEAD.md.
+      proven: a test was executed through the real handler or code path,
+      failed without the fix, passed with it, and the run was recorded.
+      lead: the finding is credible but has not been demonstrated yet; it
+      names the check that would settle it. not_applicable: the finding
+      cannot be tested directly, and the finding says why. Optional;
+      defaults to lead when not present.
+    examples:
+      - "proven"
+      - "lead"
+      - "not_applicable"
 
 # Validation Rules
 #
