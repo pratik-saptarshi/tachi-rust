@@ -1018,7 +1018,7 @@ fn output_integrity_schema_contract_is_rust_native() {
             schema_path.display()
         )
     });
-    assert_eq!(schema_version(&schema), "1.9");
+    assert_eq!(schema_version(&schema), "1.10");
     let prefixes = finding_id_prefixes(&schema);
 
     for prefix in PRE_OUTPUT_INTEGRITY_ID_PREFIXES {
