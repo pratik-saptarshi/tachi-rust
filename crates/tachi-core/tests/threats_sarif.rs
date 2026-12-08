@@ -28,6 +28,7 @@ fn build_threats_sarif_marks_agentic_finding_with_asi07_metadata() {
         risk_level: String::from("High"),
         mitigation: String::from("Harden prompts"),
         affected_assets: vec![String::from("pii"), String::from("secrets")],
+        proof_status: None,
     };
 
     let source_threats_uri = "reports/custom/threats.md";
@@ -108,6 +109,7 @@ fn build_threats_sarif_uses_shared_baseline_run_id_for_existing_finding() {
         risk_level: String::from("High"),
         mitigation: String::from("Harden prompts"),
         affected_assets: Vec::new(),
+        proof_status: None,
     };
 
     let sarif = tachi_core::threats_sarif::build_threats_sarif(
@@ -186,6 +188,7 @@ fn build_threats_sarif_covers_prefix_risk_and_reference_fallbacks() {
                 },
                 mitigation: String::from("Mitigate"),
                 affected_assets: Vec::new(),
+                proof_status: None,
             },
         )
         .collect::<Vec<_>>();
@@ -214,4 +217,81 @@ fn build_threats_sarif_covers_prefix_risk_and_reference_fallbacks() {
         results[1]["locations"][0]["logicalLocations"][0]["kind"],
         "process"
     );
+}
+
+#[test]
+fn build_threats_sarif_carries_proof_status_when_set() {
+    let mut component_meta = BTreeMap::new();
+    component_meta.insert(
+        String::from("Agent"),
+        ComponentMetadata {
+            zone: String::from("Core"),
+            dfd_type: String::from("Process"),
+        },
+    );
+
+    let finding = tachi_core::threats_sarif::ThreatSarifFinding {
+        id: String::from("S-1"),
+        prefix: String::from("S"),
+        status: String::from("[NEW]"),
+        component: String::from("Agent"),
+        maestro: String::new(),
+        agentic_pattern: String::new(),
+        threat: String::from("Token spoofing"),
+        owasp_ref: String::new(),
+        likelihood: String::from("High"),
+        impact: String::from("High"),
+        risk_level: String::from("High"),
+        mitigation: String::from("Validate tokens"),
+        affected_assets: Vec::new(),
+        proof_status: Some(String::from("proven")),
+    };
+
+    let sarif = tachi_core::threats_sarif::build_threats_sarif(
+        &[finding],
+        &component_meta,
+        "threats.md",
+        Some("baseline"),
+    );
+    let result = &sarif["runs"][0]["results"][0];
+    assert_eq!(result["properties"]["proof_status"], "proven");
+}
+
+#[test]
+fn build_threats_sarif_omits_proof_status_when_unset() {
+    let mut component_meta = BTreeMap::new();
+    component_meta.insert(
+        String::from("Agent"),
+        ComponentMetadata {
+            zone: String::from("Core"),
+            dfd_type: String::from("Process"),
+        },
+    );
+
+    let finding = tachi_core::threats_sarif::ThreatSarifFinding {
+        id: String::from("S-2"),
+        prefix: String::from("S"),
+        status: String::from("[NEW]"),
+        component: String::from("Agent"),
+        maestro: String::new(),
+        agentic_pattern: String::new(),
+        threat: String::from("Token spoofing"),
+        owasp_ref: String::new(),
+        likelihood: String::from("High"),
+        impact: String::from("High"),
+        risk_level: String::from("High"),
+        mitigation: String::from("Validate tokens"),
+        affected_assets: Vec::new(),
+        proof_status: None,
+    };
+
+    let sarif = tachi_core::threats_sarif::build_threats_sarif(
+        &[finding],
+        &component_meta,
+        "threats.md",
+        Some("baseline"),
+    );
+    let result = &sarif["runs"][0]["results"][0];
+    assert!(result["properties"].get("proof_status").is_none());
+    assert!(!result.to_string().contains("proof_status"));
 }
