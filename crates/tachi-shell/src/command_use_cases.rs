@@ -102,6 +102,7 @@ pub fn threats_sarif_output(input: &Path) -> Result<ThreatsSarifOutput, String> 
             impact: finding.impact,
             risk_level: finding.risk_level,
             mitigation: finding.mitigation,
+            proof_status: None,
         })
         .collect::<Vec<_>>();
     let source_threats_uri = input.display().to_string();
