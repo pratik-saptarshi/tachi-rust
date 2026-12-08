@@ -23,6 +23,7 @@ pub struct ThreatSarifFinding {
     pub risk_level: String,
     pub mitigation: String,
     pub affected_assets: Vec<String>,
+    pub proof_status: Option<String>,
 }
 
 pub fn build_threats_sarif(
@@ -96,6 +97,9 @@ fn build_result(
     }
     if !owasp_id.is_empty() {
         properties["owasp_id"] = json!(owasp_id);
+    }
+    if let Some(proof_status) = &finding.proof_status {
+        properties["proof_status"] = json!(proof_status);
     }
     if finding.id == "AG-8" {
         properties["asi07_emission"] = json!(true);
@@ -362,6 +366,7 @@ mod tests {
                 risk_level: String::from("High"),
                 mitigation: String::from("Mitigate"),
                 affected_assets: Vec::new(),
+                proof_status: None,
             },
             ThreatSarifFinding {
                 id: String::from("AGP-1"),
@@ -377,6 +382,7 @@ mod tests {
                 risk_level: String::from("Medium"),
                 mitigation: String::from("Mitigate"),
                 affected_assets: Vec::new(),
+                proof_status: None,
             },
             ThreatSarifFinding {
                 id: String::from("LLM-1"),
@@ -392,6 +398,7 @@ mod tests {
                 risk_level: String::from("Low"),
                 mitigation: String::from("Mitigate"),
                 affected_assets: Vec::new(),
+                proof_status: None,
             },
             ThreatSarifFinding {
                 id: String::from("OI-1"),
@@ -407,6 +414,7 @@ mod tests {
                 risk_level: String::from("Low"),
                 mitigation: String::from("Mitigate"),
                 affected_assets: Vec::new(),
+                proof_status: None,
             },
             ThreatSarifFinding {
                 id: String::from("MI-1"),
@@ -422,6 +430,7 @@ mod tests {
                 risk_level: String::from("Low"),
                 mitigation: String::from("Mitigate"),
                 affected_assets: Vec::new(),
+                proof_status: None,
             },
             ThreatSarifFinding {
                 id: String::from("ZZ-1"),
@@ -437,6 +446,7 @@ mod tests {
                 risk_level: String::from("Note"),
                 mitigation: String::from("Mitigate"),
                 affected_assets: Vec::new(),
+                proof_status: None,
             },
         ];
 
